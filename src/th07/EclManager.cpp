@@ -257,7 +257,7 @@ i32 EclManager::GetVarValue(Enemy *enemy, i32 eclVar)
     case ECL_VAR_ANGLE_TO_PLAYER:
         return g_Player.AngleToPlayer(&enemy->pos);
     case ECL_VAR_DISTANCE_FROM_PLAYER: {
-        Float3 distance = g_Player.pos - enemy->pos;
+        D3DXVECTOR3 distance = g_Player.pos - enemy->pos;
         return D3DXVec3Length((D3DXVECTOR3 *)&distance);
     }
     default:
@@ -477,7 +477,7 @@ f32 EclManager::GetFloatVarValue(Enemy *enemy, f32 eclVar)
     case ECL_VAR_LAST_DAMAGE:
         return (f32)enemy->lastDamage;
     case ECL_VAR_DISTANCE_FROM_PLAYER: {
-        Float3 distance = g_Player.pos - enemy->pos;
+        D3DXVECTOR3 distance = g_Player.pos - enemy->pos;
         return D3DXVec3Length((D3DXVECTOR3 *)&distance);
     }
     default:
@@ -600,7 +600,7 @@ void EclManager::MoveDirTime(Enemy *enemy, EclRawInstr *instr)
 // FUNCTION: TH07 0x0040f8f0
 void EclManager::MovePosTime(Enemy *enemy, EclRawInstr *instr)
 {
-    Float3 newPos;
+    D3DXVECTOR3 newPos;
     newPos.x = GET_FLOAT_VALUE(enemy, 2);
     newPos.y = GET_FLOAT_VALUE(enemy, 3);
     newPos.z = GET_FLOAT_VALUE(enemy, 4);
@@ -610,7 +610,7 @@ void EclManager::MovePosTime(Enemy *enemy, EclRawInstr *instr)
     enemy->moveInterpTimer = enemy->moveInterpStartTime = GET_INT_VALUE(enemy, 0);
     enemy->interpEasing = (u8)GET_INT_VALUE(enemy, 1);
     enemy->moveMode = ENEMY_MOVE_INTERP;
-    enemy->velocity = Float3(0.0f, 0.0f, 0.0f);
+    enemy->velocity = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
     if (enemy->mirror)
     {
         enemy->moveInterp.x = -enemy->moveInterp.x;
@@ -869,21 +869,21 @@ ZunResult EclManager::RunEcl(Enemy *enemy)
     i32 interpIdx2;
     u32 anmDirection;
     f32 t1;
-    Float3 unused_e4;
-    Float3 moveVec;
-    Float3 relEnemySpawnPos;
+    D3DXVECTOR3 unused_e4;
+    D3DXVECTOR3 moveVec;
+    D3DXVECTOR3 relEnemySpawnPos;
     AnyArg relSpawnInstrArgs[7];
     Enemy *unusedEnemyRel;
-    Float3 absEnemySpawnPos;
+    D3DXVECTOR3 absEnemySpawnPos;
     AnyArg absSpawnInstrArgs[7];
     Enemy *unusedEnemyAbs;
-    Float3 pointItemPos;
+    D3DXVECTOR3 pointItemPos;
     i32 pointItemIdx;
     i32 numPointItems;
-    Float3 itemDropPos;
+    D3DXVECTOR3 itemDropPos;
     i32 itemDropIdx;
     i32 numDrops;
-    Float3 particleVel;
+    D3DXVECTOR3 particleVel;
     i32 bossIdx;
     i32 healthIdx;
     f32 exitAngle;
@@ -2004,7 +2004,7 @@ restart:
                 enemy->orbitRadius = g_Supervisor.effectiveFramerateMultiplier *
                                          enemy->orbitRadialVel +
                                      enemy->orbitRadius;
-                moveVec.FromAngleMagnitude(enemy->orbitAngle, enemy->orbitRadius);
+                FromAngleMagnitude(&moveVec, enemy->orbitAngle, enemy->orbitRadius);
                 enemy->velocity.x =
                     moveVec.x + enemy->moveInterpStartPos.x - enemy->pos.x;
                 enemy->velocity.y =
@@ -2026,7 +2026,7 @@ restart:
                 enemy->speed = g_Supervisor.effectiveFramerateMultiplier *
                                    enemy->accel +
                                enemy->speed;
-                enemy->velocity.FromAngleMagnitude(enemy->angle, enemy->speed);
+                FromAngleMagnitude(&enemy->velocity, enemy->angle, enemy->speed);
                 enemy->velocity.z = 0.0f;
                 if (enemy->moveInterpStartTime > 0)
                 {
@@ -2090,7 +2090,7 @@ restart:
                 {
                     enemy->moveMode = ENEMY_MOVE_AXIS;
                     enemy->pos = enemy->moveInterpStartPos + enemy->moveInterp;
-                    enemy->velocity = Float3(0.0f, 0.0f, 0.0f);
+                    enemy->velocity = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
                 }
                 break;
             }
@@ -2176,7 +2176,7 @@ restart:
                 posModified = false;
                 interp2 = enemy->currentContext.interps;
 
-                Float3 oldPos = enemy->pos;
+                D3DXVECTOR3 oldPos = enemy->pos;
                 for (interpIdx2 = 0; interpIdx2 < ARRAY_SIZE_SIGNED(enemy->currentContext.interps); interpIdx2++, interp2++)
                 {
                     if (interp2->fn)

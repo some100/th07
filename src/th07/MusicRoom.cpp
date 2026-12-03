@@ -186,7 +186,7 @@ recheck:
 // FUNCTION: TH07 0x0043ac4c
 u32 MusicRoom::OnDraw(MusicRoom *arg)
 {
-    Float3 stringPos;
+    D3DXVECTOR3 stringPos;
     char arrowText[4];
     i32 i;
 

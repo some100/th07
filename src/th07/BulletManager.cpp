@@ -242,8 +242,8 @@ i32 BulletManager::SpawnSingleBullet(EnemyBulletShooter *bulletProps, i32 x,
     bullet->angle = AddNormalizeAngle(bulletAngle, 0.0f);
     bullet->pos = bulletProps->pos;
     bullet->pos.z = 0.1f;
-    bullet->velocity.FromAngleMagnitude(bulletAngle,
-                                        bulletSpeed * g_Supervisor.effectiveFramerateMultiplier);
+    FromAngleMagnitude(&bullet->velocity, bulletAngle,
+                       bulletSpeed * g_Supervisor.effectiveFramerateMultiplier);
     bullet->exFlags = (i16)bulletProps->flags;
     bullet->spriteOffset = bulletProps->spriteOffset;
     bullet->state2 = 0;
@@ -389,9 +389,9 @@ next:
                                            : this->angle;
         this->commandStates[1].timer = 0;
         this->commandStates[1].duration = cmd->duration;
-        this->commandStates[1].vec3.FromAngleMagnitude(this->commandStates[1].angle,
-                                                       g_Supervisor.effectiveFramerateMultiplier *
-                                                           this->commandStates[1].speed);
+        FromAngleMagnitude(&this->commandStates[1].vec3, this->commandStates[1].angle,
+                           g_Supervisor.effectiveFramerateMultiplier *
+                               this->commandStates[1].speed);
         if (this->curCmdIdx != 0 && this->soundIdx >= 0)
         {
             g_SoundPlayer.PlaySoundByIdx(this->soundIdx, 0);
@@ -455,7 +455,7 @@ void BulletManager::RemoveAllBullets(i32 itemState)
     Bullet *bullet;
     f32 sine;
     i32 i;
-    Float3 itemPos;
+    D3DXVECTOR3 itemPos;
 
     bullet = g_BulletManager.bullets;
     for (i = 0; i < MAX_BULLETS; i++, bullet++)
@@ -532,7 +532,7 @@ i32 BulletManager::DespawnBullets(i32 maxScore, ZunBool turnIntoItem)
     f32 offset;
     f32 cosine;
     Laser *laser;
-    Float3 itemPos;
+    D3DXVECTOR3 itemPos;
     Bullet *bullet;
     f32 sine;
     i32 i;
@@ -600,9 +600,9 @@ i32 BulletManager::DespawnBullets(i32 maxScore, ZunBool turnIntoItem)
 
 #pragma var_order(diff, i, bullet)
 // FUNCTION: TH07 0x00424c00
-void BulletManager::RemoveBulletsInRadius(Float3 *centerPos, f32 radius)
+void BulletManager::RemoveBulletsInRadius(D3DXVECTOR3 *centerPos, f32 radius)
 {
-    Float3 diff;
+    D3DXVECTOR3 diff;
     Bullet *bullet;
     i32 i;
 
@@ -727,8 +727,8 @@ void Bullet::UpdateBulletBurstSpeed()
     if (this->commandStates[0].timer <= 16)
     {
         f32 speed = 5.0f - this->commandStates[0].timer.AsFloat() * 5.0f / 16.0f;
-        this->velocity.FromAngleMagnitude(this->angle,
-                                          (speed + this->speed) * g_Supervisor.effectiveFramerateMultiplier);
+        FromAngleMagnitude(&this->velocity, this->angle,
+                           (speed + this->speed) * g_Supervisor.effectiveFramerateMultiplier);
     }
     else
     {
@@ -770,8 +770,8 @@ void Bullet::UpdateBulletTargetAngle()
                              g_Supervisor.effectiveFramerateMultiplier);
         this->speed += this->commandStates[2].speed *
                        g_Supervisor.effectiveFramerateMultiplier;
-        this->velocity.FromAngleMagnitude(this->angle,
-                                          this->speed * g_Supervisor.effectiveFramerateMultiplier);
+        FromAngleMagnitude(&this->velocity, this->angle,
+                           this->speed * g_Supervisor.effectiveFramerateMultiplier);
     }
     this->commandStates[2].timer++;
 }
@@ -803,8 +803,8 @@ void Bullet::UpdateBulletDirChangeAndResume()
                                   this->speed /
                                   (f32)this->commandStates[3].duration;
     }
-    this->velocity.FromAngleMagnitude(this->angle,
-                                      speed * g_Supervisor.effectiveFramerateMultiplier);
+    FromAngleMagnitude(&this->velocity, this->angle,
+                       speed * g_Supervisor.effectiveFramerateMultiplier);
     this->commandStates[3].timer++;
 }
 
@@ -835,8 +835,8 @@ void Bullet::UpdateBulletDirChangeAbsoluteAndResume()
                                   this->speed /
                                   (f32)this->commandStates[3].duration;
     }
-    this->velocity.FromAngleMagnitude(this->angle,
-                                      speed * g_Supervisor.effectiveFramerateMultiplier);
+    FromAngleMagnitude(&this->velocity, this->angle,
+                       speed * g_Supervisor.effectiveFramerateMultiplier);
     this->commandStates[3].timer++;
 }
 
@@ -868,8 +868,8 @@ void Bullet::UpdateBulletDirChangeAimAtPlayer()
                                   this->speed /
                                   (f32)this->commandStates[3].duration;
     }
-    this->velocity.FromAngleMagnitude(this->angle,
-                                      speed * g_Supervisor.effectiveFramerateMultiplier);
+    FromAngleMagnitude(&this->velocity, this->angle,
+                       speed * g_Supervisor.effectiveFramerateMultiplier);
     this->commandStates[3].timer++;
 }
 
@@ -899,8 +899,8 @@ void Bullet::UpdateBulletBounce()
         }
         this->speed = this->commandStates[4].speed;
         speed = this->speed;
-        this->velocity.FromAngleMagnitude(this->angle,
-                                          speed * g_Supervisor.effectiveFramerateMultiplier);
+        FromAngleMagnitude(&this->velocity, this->angle,
+                           speed * g_Supervisor.effectiveFramerateMultiplier);
         this->commandStates[4].duration++;
         if (this->commandStates[4].duration >= this->commandStates[4].maxTimes)
         {
@@ -914,11 +914,11 @@ void Bullet::UpdateBulletBounce()
 // FUNCTION: TH07 0x00425a50
 u32 BulletManager::OnUpdate(BulletManager *arg)
 {
-    Float3 laserCenter;
+    D3DXVECTOR3 laserCenter;
     Laser *laser;
     i32 alpha;
     Bullet *bullet;
-    Float3 laserHitbox;
+    D3DXVECTOR3 laserHitbox;
     i32 blockIdx;
     f32 width;
     i32 i;
@@ -1530,8 +1530,8 @@ void BulletManager::StopBulletMovement()
             continue;
         }
 
-        bullet->velocity = Float3(0.0f, 0.0f, 0.0f);
-        bullet->unused_ba4 = Float3(0.0f, 0.0f, 0.0f);
+        bullet->velocity = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+        bullet->unused_ba4 = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         bullet->angleVel = 0.0f;
         bullet->accel = 0.0f;
         bullet->speed = 0.0f;

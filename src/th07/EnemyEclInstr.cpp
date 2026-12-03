@@ -333,13 +333,13 @@ void EnemyEclInstr::ExInsSplitBulletsOrShootBackwards(Enemy *enemy,
 
 #pragma var_order(p, rot, d)
 // FUNCTION: TH07 0x004185d0
-ZunBool IsPointInRotatedRect(Float3 *point, Float3 *center,
-                             Float3 *size, Float3 *pivot,
+ZunBool IsPointInRotatedRect(D3DXVECTOR3 *point, D3DXVECTOR3 *center,
+                             D3DXVECTOR3 *size, D3DXVECTOR3 *pivot,
                              f32 sine, f32 cosine)
 {
-    Float3 d;
-    Float3 rot;
-    Float3 p;
+    D3DXVECTOR3 d;
+    D3DXVECTOR3 rot;
+    D3DXVECTOR3 p;
 
     d = *point - *pivot;
 
@@ -366,12 +366,12 @@ ZunBool IsPointInRotatedRect(Float3 *point, Float3 *center,
 void EnemyEclInstr::ExInsReflectBulletsFromLasers(Enemy *enemy,
                                                   EclRawInstr *instr)
 {
-    Float3 center;
+    D3DXVECTOR3 center;
     f32 cosine;
     i32 i;
     Laser *laser;
     Bullet *bullet;
-    Float3 size;
+    D3DXVECTOR3 size;
     f32 dot;
     f32 sine;
     i32 j;
@@ -432,9 +432,9 @@ void EnemyEclInstr::ExInsReflectBulletsFromLasers(Enemy *enemy,
                             bullet->angle =
                                 AddNormalizeAngle(laser->angle, -ZUN_PI / 2.0f);
                         }
-                        bullet->velocity.FromAngleMagnitude(bullet->angle,
-                                                            g_Supervisor.effectiveFramerateMultiplier *
-                                                                bullet->speed);
+                        FromAngleMagnitude(&bullet->velocity, bullet->angle,
+                                           g_Supervisor.effectiveFramerateMultiplier *
+                                               bullet->speed);
                         bullet->state2 = 10;
                         bullet->sprites = g_BulletManager.bulletTypeTemplates[5];
                         g_AnmManager->SetActiveSprite(
@@ -454,13 +454,13 @@ void EnemyEclInstr::ExInsReflectBulletsFromLasers(Enemy *enemy,
 void EnemyEclInstr::ExInsShootBulletsAlongLaser(Enemy *enemy,
                                                 EclRawInstr *instr)
 {
-    Float3 center;
+    D3DXVECTOR3 center;
     f32 cosine;
     i32 i;
     Laser *laser;
     f32 dirX;
     Bullet *bullet;
-    Float3 size;
+    D3DXVECTOR3 size;
     f32 dot;
     f32 sine;
     i32 j;
@@ -530,7 +530,7 @@ void EnemyEclInstr::ExInsShootBulletsAlongLaser(Enemy *enemy,
                         bullet->sprites.spriteBullet.activeSpriteIdx +
                             bullet->spriteOffset);
                     bullet->angle = atan2f(bullet->velocity.y, bullet->velocity.x);
-                    bullet->velocity.FromAngleMagnitude(bullet->angle, bullet->speed);
+                    FromAngleMagnitude(&bullet->velocity, bullet->angle, bullet->speed);
                     if (g_GameManager.difficulty < DIFF_HARD)
                     {
                         bullet->state2 = -1;

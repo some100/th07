@@ -110,7 +110,7 @@ struct MsgRawHeader
 
 struct GuiFormattedText
 {
-    Float3 pos;
+    D3DXVECTOR3 pos;
     i32 fmtArg;
     i32 displayArg;
     ZunTimer timer;

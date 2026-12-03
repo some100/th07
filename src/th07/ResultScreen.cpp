@@ -788,12 +788,12 @@ u32 ResultScreen::OnUpdate(ResultScreen *arg)
                 if (vmIdx == arg->cursor)
                 {
                     vm->color.color = 0xffffffff;
-                    vm->offset = Float3(-4.0f, -4.0f, 0.0f);
+                    vm->offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
                 }
                 else
                 {
                     vm->color.color = 0xb0ffffff;
-                    vm->offset = Float3(0.0f, 0.0f, 0.0f);
+                    vm->offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
                 }
             }
             if (!g_GameManager.HasUnlockedPhantasmAndMaxClears())
@@ -827,12 +827,12 @@ u32 ResultScreen::OnUpdate(ResultScreen *arg)
             if (vmIdx == arg->cursor)
             {
                 vm->color.color = 0xffffffff;
-                vm->offset = Float3(-4.0f, -4.0f, 0.0f);
+                vm->offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
             }
             else
             {
                 vm->color.color = 0xb0ffffff;
-                vm->offset = Float3(0.0f, 0.0f, 0.0f);
+                vm->offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
             }
         }
         if (!g_GameManager.HasUnlockedPhantasmAndMaxClears())
@@ -1725,7 +1725,7 @@ ZunResult ResultScreen::CheckConfirmButton()
 i32 ResultScreen::DrawStats()
 {
     AnmVm *vm;
-    Float3 pos;
+    D3DXVECTOR3 pos;
 
     switch (this->resultScreenState)
     {
@@ -2012,7 +2012,7 @@ i32 ResultScreen::DrawStats()
 ZunResult ResultScreen::DrawFinalStats()
 {
     AnmVm *vm;
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 rankingProbably;
     f32 clearPercent;
     f32 slowdown;
@@ -2167,13 +2167,13 @@ u32 ResultScreen::OnDraw(ResultScreen *arg)
     f32 offsetX;
     i32 spellcardIdx;
     f32 oldX;
-    Float3 pos;
+    D3DXVECTOR3 pos;
     i32 j;
     ScoreListNode *node;
     AnmVm *vm;
     char name[9];
     i32 i;
-    Float3 charPos;
+    D3DXVECTOR3 charPos;
 
     vm = arg->vms;
     g_AnmManager->Flush();
@@ -2370,7 +2370,7 @@ u32 ResultScreen::OnDraw(ResultScreen *arg)
     }
     if (arg->resultScreenState == RESULT_STATE_ENTER_NAME || arg->resultScreenState == RESULT_STATE_REPLAY_SAVING)
     {
-        pos = Float3(160.0f, 356.0f, 0.0f);
+        pos = D3DXVECTOR3(160.0f, 356.0f, 0.0f);
         for (i = 0; i < 6; i++)
         {
             for (j = 0; j < 16; j++)
@@ -2558,8 +2558,8 @@ ZunResult ResultScreen::AddedCallback(ResultScreen *arg)
         vm = arg->vms;
         for (i = 0; i < ARRAY_SIZE_SIGNED(arg->vms); i++, vm++)
         {
-            vm->pos = Float3(0.0f, 0.0f, 0.0f);
-            vm->offset = Float3(0.0f, 0.0f, 0.0f);
+            vm->pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+            vm->offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
             g_AnmManager->SetAnmIdxAndExecuteScript(vm, i + ANM_SCRIPT_RESULT_ARRAY);
         }
         g_AnmManager->InitializeAndSetActiveSprite(&arg->spellcardBarVm, ANM_SPRITE_RESULT_SPELLCARD_BAR);
@@ -2567,7 +2567,7 @@ ZunResult ResultScreen::AddedCallback(ResultScreen *arg)
         for (i = 0; i < ARRAY_SIZE_SIGNED(arg->spellcardListVms); i++, vm++)
         {
             g_AnmManager->InitializeAndSetActiveSprite(vm, i + ANM_SCRIPT_TEXT_SPELLCARD_LIST_ARRAY);
-            vm->pos = Float3(0.0f, 0.0f, 0.0f);
+            vm->pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
             vm->anchor = 3;
             vm->fontWidth = 15;
             vm->fontHeight = 15;

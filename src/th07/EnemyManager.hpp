@@ -27,8 +27,8 @@ enum EnemyDeathType
 
 struct EnemyHistory
 {
-    Float3 pos;
-    Float3 velocity;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 velocity;
     f32 angle;
 };
 
@@ -63,8 +63,8 @@ struct SpellcardInfo
 
 struct Enemy
 {
-    void CheckBulletPlayerCollision(Float3 *bulletCenter,
-                                    Float3 *bulletSize);
+    void CheckBulletPlayerCollision(D3DXVECTOR3 *bulletCenter,
+                                    D3DXVECTOR3 *bulletSize);
     void ClampPos();
     void Despawn();
     ZunBool HandleLifeCallback();
@@ -136,12 +136,12 @@ struct Enemy
     i32 deathCallbackSub;
     i32 interrupts[32];
     i32 runInterrupt;
-    Float3 pos;
-    Float3 velocity;
-    Float3 prevPos;
-    Float3 deltaPos;
-    Float3 hitboxSize;
-    Float3 grazeSize;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 velocity;
+    D3DXVECTOR3 prevPos;
+    D3DXVECTOR3 deltaPos;
+    D3DXVECTOR3 hitboxSize;
+    D3DXVECTOR3 grazeSize;
     f32 angle;
     f32 angleVel;
     f32 orbitAngle;
@@ -150,9 +150,9 @@ struct Enemy
     f32 accel;
     f32 orbitRadius;
     f32 orbitRadialVel;
-    Float3 shootOffset;
-    Float3 moveInterp;
-    Float3 moveInterpStartPos;
+    D3DXVECTOR3 shootOffset;
+    D3DXVECTOR3 moveInterp;
+    D3DXVECTOR3 moveInterpStartPos;
     ZunTimer moveInterpTimer;
     i32 moveInterpStartTime;
     f32 bulletRankSpeedLow;
@@ -299,8 +299,8 @@ struct EnemyManager
         enemy->active = 1;
         enemy->timer = 0;
         enemy->isInBounds = 0;
-        enemy->hitboxSize = Float3(12.0f, 12.0f, 12.0f);
-        enemy->velocity = Float3(0.0f, 0.0f, 0.0f);
+        enemy->hitboxSize = D3DXVECTOR3(12.0f, 12.0f, 12.0f);
+        enemy->velocity = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         enemy->angleVel = 0.0f;
         enemy->angle = 0.0f;
         enemy->accel = 0.0f;
@@ -317,7 +317,7 @@ struct EnemyManager
         enemy->deathAnm3 = 0;
         enemy->shootInterval = 0;
         enemy->shootIntervalTimer = 0;
-        enemy->shootOffset = Float3(0.0f, 0.0f, 0.0f);
+        enemy->shootOffset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         enemy->anmExLeft = -1;
         enemy->anmExRight = -1;
         enemy->anmExDefaults = -1;
@@ -366,9 +366,9 @@ struct EnemyManager
     ZunBool HasActiveBoss();
     i32 RemoveAllEnemies(i32 scoreMax, i32 scoreMin);
     static void RunEclTimeline(EclTimeline *timeline);
-    Enemy *SpawnEnemy(i32 eclSubId, Float3 *pos, i32 life, i32 itemDrop,
+    Enemy *SpawnEnemy(i32 eclSubId, D3DXVECTOR3 *pos, i32 life, i32 itemDrop,
                       i32 score, u8 mirror);
-    Enemy *SpawnEnemyEx(i32 eclSubId, Float3 *pos, i32 life, i32 itemDrop,
+    Enemy *SpawnEnemyEx(i32 eclSubId, D3DXVECTOR3 *pos, i32 life, i32 itemDrop,
                         i32 score, EclContextArgs *args);
 
     const char *stgEnmAnmFilename;

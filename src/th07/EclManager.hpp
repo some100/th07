@@ -308,9 +308,9 @@ struct EclTimelineInstrArgs
 {
     AnyArg args[6];
 
-    Float3 *AsVec()
+    D3DXVECTOR3 *AsVec()
     {
-        return (Float3 *)&this->args;
+        return (D3DXVECTOR3 *)&this->args;
     }
 };
 

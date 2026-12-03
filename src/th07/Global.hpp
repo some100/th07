@@ -356,107 +356,22 @@ struct ZunGlobals
 };
 C_ASSERT(sizeof(ZunGlobals) == 0xc8);
 
-struct Float3
+// FUNCTION: TH07 0x004325c0 FOLDED
+inline void FromAngleMagnitude(D3DXVECTOR3 *vec, f32 angle, f32 magnitude)
 {
-    Float3()
-    {
+    /* vec->x = cosf(angle) * magnitude;
+     * vec->y = sinf(angle) * magnitude;
+     */
+    __asm {
+        mov eax, vec
+        fld [angle]
+        fsincos
+        fmul [magnitude]
+        fstp float ptr [eax]
+        fmul [magnitude]
+        fstp float ptr [eax + 4]
     }
-
-    Float3(f32 x, f32 y, f32 z)
-    {
-        this->x = x;
-        this->y = y;
-        this->z = z;
-    }
-
-    // FUNCTION: TH07 0x004325c0 FOLDED
-    void FromAngleMagnitude(f32 angle, f32 magnitude)
-    {
-        /* this->x = cosf(angle) * magnitude;
-         * this->y = sinf(angle) * magnitude;
-         */
-        __asm {
-            mov eax, this
-            fld [angle]
-            fsincos
-            fmul [magnitude]
-            fstp float ptr [eax]
-            fmul [magnitude]
-            fstp float ptr [eax + 4]
-        }
-    }
-
-    operator f32 *()
-    {
-        return &x;
-    }
-
-    Float3 *operator+=(const Float3 &other)
-    {
-        this->x += other.x;
-        this->y += other.y;
-        this->z += other.z;
-        return this;
-    }
-
-    Float3 *operator-=(const Float3 &other)
-    {
-        this->x -= other.x;
-        this->y -= other.y;
-        this->z -= other.z;
-        return this;
-    }
-
-    Float3 *operator*=(f32 s)
-    {
-        this->x *= s;
-        this->y *= s;
-        this->z *= s;
-        return this;
-    }
-
-    Float3 operator-() const
-    {
-        return Float3(-x, -y, -z);
-    }
-
-    Float3 operator+(const Float3 &other) const
-    {
-        return Float3(
-            x + other.x,
-            y + other.y,
-            z + other.z);
-    }
-
-    Float3 operator-(const Float3 &other) const
-    {
-        return Float3(
-            x - other.x,
-            y - other.y,
-            z - other.z);
-    }
-
-    Float3 operator*(f32 s) const
-    {
-        return Float3(
-            x * s,
-            y * s,
-            z * s);
-    }
-
-    Float3 operator/(f32 s) const
-    {
-        f32 inv = 1.0f / s;
-        return Float3(
-            x * inv,
-            y * inv,
-            z * inv);
-    }
-
-    f32 x;
-    f32 y;
-    f32 z;
-};
+}
 
 struct Float2
 {
@@ -482,6 +397,6 @@ struct Float2
 };
 
 f32 AddNormalizeAngle(f32 a, f32 b);
-void Rotate(Float3 *out, Float3 *point, f32 angle);
+void Rotate(D3DXVECTOR3 *out, D3DXVECTOR3 *point, f32 angle);
 
 extern Pbg4Archive g_Pbg4Archive;

@@ -59,8 +59,8 @@ enum BorderState
 
 struct BombDamageRegion
 {
-    Float3 pos;
-    Float3 size;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 size;
     i32 lifetime;
     i32 damage;
 };
@@ -84,10 +84,10 @@ struct PlayerBombProjectile
     f32 custom;
     f32 speed;
     f32 angle;
-    Float3 pos;
-    Float3 posHistory[32];
-    Float3 velocity;
-    Float3 accel;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 posHistory[32];
+    D3DXVECTOR3 velocity;
+    D3DXVECTOR3 accel;
     AnmVm vms[8];
     Effect *effect;
     ZunTimer timer;
@@ -117,15 +117,15 @@ struct PlayerBombInfo
     BombCallback bombFocusCalc;
     BombCallback drawFocus;
     PlayerBombProjectile projectiles[128];
-    Float3 startPos;
+    D3DXVECTOR3 startPos;
 };
 
 struct PlayerBullet
 {
     AnmVm vm;
-    Float3 pos;
-    Float3 posHistory[16];
-    Float3 hitboxSize;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 posHistory[16];
+    D3DXVECTOR3 hitboxSize;
     Float2 velocity;
     Float2 offset;
     f32 speed;
@@ -139,7 +139,7 @@ struct PlayerBullet
     i16 trailLength;
     i32 (*updateCallback)(struct Player *, struct PlayerBullet *);
     i32 (*drawCallback)(struct Player *, struct PlayerBullet *);
-    i32 (*hitCallback)(struct Player *, struct PlayerBullet *, Float3 *);
+    i32 (*hitCallback)(struct Player *, struct PlayerBullet *, D3DXVECTOR3 *);
     struct ShtEntry *shtEntry;
 };
 C_ASSERT(sizeof(PlayerBullet) == 0x364);
@@ -173,26 +173,26 @@ struct Player
     void DrawBulletExplosions();
 
     void ActivateBorder();
-    f32 AngleToPlayer(Float3 *pos);
+    f32 AngleToPlayer(D3DXVECTOR3 *pos);
     void BreakBorder(u32 unused);
     void BreakBorderNaturally();
 
-    i32 CalcItemBoxCollision(Float3 *center, Float3 *size);
-    i32 CalcKillboxCollision(Float3 *center, Float3 *size);
-    i32 CalcLaserHitbox(Float3 *center, Float3 *size,
-                        Float3 *origin, f32 rotation, ZunBool canGraze);
-    i32 CalcBombCollision(Float3 *center, Float3 *size);
-    i32 CalcDamageToEnemy(Float3 *center, Float3 *size,
+    i32 CalcItemBoxCollision(D3DXVECTOR3 *center, D3DXVECTOR3 *size);
+    i32 CalcKillboxCollision(D3DXVECTOR3 *center, D3DXVECTOR3 *size);
+    i32 CalcLaserHitbox(D3DXVECTOR3 *center, D3DXVECTOR3 *size,
+                        D3DXVECTOR3 *origin, f32 rotation, ZunBool canGraze);
+    i32 CalcBombCollision(D3DXVECTOR3 *center, D3DXVECTOR3 *size);
+    i32 CalcDamageToEnemy(D3DXVECTOR3 *center, D3DXVECTOR3 *size,
                           i32 *enemyHitByBomb);
-    i32 CheckGraze(Float3 *center, Float3 *size);
+    i32 CheckGraze(D3DXVECTOR3 *center, D3DXVECTOR3 *size);
 
     void Die();
     i32 HandlePlayerInputs();
     void Respawn();
-    void ScoreGraze(Float3 *pos);
-    BombCancelRegion *SpawnCancelRegionCircle(Float3 *pos, f32 radius, f32 radiusGrowth,
+    void ScoreGraze(D3DXVECTOR3 *pos);
+    BombCancelRegion *SpawnCancelRegionCircle(D3DXVECTOR3 *pos, f32 radius, f32 radiusGrowth,
                                               i32 lifetime, i32 itemType);
-    BombCancelRegion *SpawnCancelRegionRect(Float3 *centerPosition, f32 sizeX,
+    BombCancelRegion *SpawnCancelRegionRect(D3DXVECTOR3 *centerPosition, f32 sizeX,
                                             f32 sizeY, i32 itemType);
     static void SpawnBullets(Player *player, u32 timer);
     void StartFireBulletTimer();
@@ -210,7 +210,7 @@ struct Player
         return timer;
     }
 
-    static void SetVecCorners(Float3 *topLeft, Float3 *bottomRight, Float3 *center, Float3 *size)
+    static void SetVecCorners(D3DXVECTOR3 *topLeft, D3DXVECTOR3 *bottomRight, D3DXVECTOR3 *center, D3DXVECTOR3 *size)
     {
         topLeft->x = center->x - size->x * 0.5f;
         topLeft->y = center->y - size->y * 0.5f;
@@ -225,18 +225,18 @@ struct Player
 
     AnmVm playerSprite;
     AnmVm optionsSprite[3];
-    Float3 pos;
-    Float3 unused_93c;
-    Float3 hitboxTopLeft;
-    Float3 hitboxBottomRight;
-    Float3 grazeTopLeft;
-    Float3 grazeBottomRight;
-    Float3 grabItemTopLeft;
-    Float3 grabItemBottomRight;
-    Float3 hitboxSize;
-    Float3 grazeSize;
-    Float3 grabItemSize;
-    Float3 optionsPosition[2];
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 unused_93c;
+    D3DXVECTOR3 hitboxTopLeft;
+    D3DXVECTOR3 hitboxBottomRight;
+    D3DXVECTOR3 grazeTopLeft;
+    D3DXVECTOR3 grazeBottomRight;
+    D3DXVECTOR3 grabItemTopLeft;
+    D3DXVECTOR3 grabItemBottomRight;
+    D3DXVECTOR3 hitboxSize;
+    D3DXVECTOR3 grazeSize;
+    D3DXVECTOR3 grabItemSize;
+    D3DXVECTOR3 optionsPosition[2];
     Float2 velocity;
     i32 unused_9d4;
     Effect *focusEffect;
@@ -261,8 +261,8 @@ struct Player
     PlayerDirection playerDirection;
     f32 previousHorizontalSpeed;
     f32 previousVerticalSpeed;
-    Float3 positionOfLastEnemyHit;
-    Float3 sakuyaTargetPosition;
+    D3DXVECTOR3 positionOfLastEnemyHit;
+    D3DXVECTOR3 sakuyaTargetPosition;
     ZunBool targetingEnemy;
     PlayerBullet bullets[96];
     PlayerBulletTimer timers[3];
@@ -290,7 +290,7 @@ typedef i32 (*ShtFunc2)(Player *, PlayerBullet *);
 extern ShtFunc2 g_ShtUpdateFuncs[6];
 typedef i32 (*ShtFunc3)(Player *, PlayerBullet *);
 extern ShtFunc3 g_ShtDrawFuncs[2];
-typedef i32 (*ShtFunc4)(Player *, PlayerBullet *, Float3 *);
+typedef i32 (*ShtFunc4)(Player *, PlayerBullet *, D3DXVECTOR3 *);
 extern ShtFunc4 g_ShtHitFuncs[4];
 
 struct ShtEntry
@@ -309,7 +309,7 @@ struct ShtEntry
     i32 (*fireCallback)(Player *, PlayerBullet *, i32, struct ShtEntry *);
     i32 (*updateCallback)(Player *, PlayerBullet *);
     i32 (*drawCallback)(Player *, PlayerBullet *);
-    i32 (*hitCallback)(Player *, PlayerBullet *, Float3 *);
+    i32 (*hitCallback)(Player *, PlayerBullet *, D3DXVECTOR3 *);
 };
 
 struct ShtLevel
@@ -342,9 +342,9 @@ struct ShtData
     static i32 DrawBulletWithTrail(Player *player, PlayerBullet *bullet);
 
     static i32 OnMissileHit(Player *player, PlayerBullet *bullet,
-                            Float3 *pos);
+                            D3DXVECTOR3 *pos);
     static i32 SpawnHitParticles(Player *player, PlayerBullet *bullet,
-                                 Float3 *pos);
+                                 D3DXVECTOR3 *pos);
 
     i16 unused;
     u16 numLevels;

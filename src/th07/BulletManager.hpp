@@ -54,7 +54,7 @@ struct BulletTypeSprites
     AnmVm spriteSpawnEffectNormal;
     AnmVm spriteSpawnEffectSlow;
     AnmVm spriteSpawnEffectDonut;
-    Float3 grazeSize;
+    D3DXVECTOR3 grazeSize;
     u8 unused_b88;
     u8 bulletHeight;
     u8 collisionType;
@@ -77,7 +77,7 @@ struct BulletCommandState
     ZunTimer timer;
     f32 speed;
     f32 angle;
-    Float3 vec3;
+    D3DXVECTOR3 vec3;
     i32 duration;
     i32 maxTimes;
     i32 minTimes;
@@ -102,7 +102,7 @@ struct EnemyBulletShooter
 
     i16 sprite;
     i16 spriteOffset;
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 angle1;
     f32 angle2;
     f32 speed1;
@@ -130,7 +130,7 @@ struct EnemyLaserShooter
 
     i16 sprite;
     i16 spriteOffset;
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 angle1;
     f32 angle2;
     f32 speed1;
@@ -165,7 +165,7 @@ struct Laser
 
     struct AnmVm vm0;
     struct AnmVm vm1;
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 angle;
     f32 startOffset;
     f32 endOffset;
@@ -220,9 +220,9 @@ struct Bullet
     }
 
     BulletTypeSprites sprites;
-    Float3 pos;
-    Float3 velocity;
-    Float3 unused_ba4;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 velocity;
+    D3DXVECTOR3 unused_ba4;
     f32 speed;
     f32 accel;
     f32 angleVel;
@@ -287,7 +287,7 @@ struct BulletManager
 
     i32 DespawnBullets(i32 maxScore, ZunBool turnIntoItem);
     void RemoveAllBullets(i32 itemState);
-    void RemoveBulletsInRadius(Float3 *centerPos, f32 radius);
+    void RemoveBulletsInRadius(D3DXVECTOR3 *centerPos, f32 radius);
     static void SetSpawnEffect(AnmVm *sprite,
                                AnmVm *bulletTypeTemplate,
                                Bullet *bullet, i32 spriteOffset);

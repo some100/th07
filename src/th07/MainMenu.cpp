@@ -2344,7 +2344,7 @@ i32 MainMenu::DrawReplayMenu()
 // FUNCTION: TH07 0x0045b9ad
 i32 MainMenu::DrawPracticeMenu()
 {
-    Float3 textPos;
+    D3DXVECTOR3 textPos;
     i32 cleared;
     i32 i;
     AnmVm *vm;
@@ -2472,7 +2472,7 @@ i32 MainMenu::MoveCursorHorizontal(i32 max)
 // FUNCTION: TH07 0x0045bd6c
 u32 MainMenu::OnDraw(MainMenu *arg)
 {
-    Float3 savedPos;
+    D3DXVECTOR3 savedPos;
     AnmVm *vm;
     i32 i;
 

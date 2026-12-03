@@ -47,9 +47,9 @@ struct Item
     }
 
     AnmVm sprite;
-    Float3 pos;
-    Float3 velocity;
-    Float3 targetPos;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 velocity;
+    D3DXVECTOR3 targetPos;
     ZunTimer timer;
     i8 itemType;
     i8 isInUse;
@@ -70,7 +70,7 @@ struct ItemManager
     void OnUpdate();
     void OnDraw();
     void RemoveAllItems();
-    Item *SpawnItem(Float3 *heading, i32 itemType, i32 state);
+    Item *SpawnItem(D3DXVECTOR3 *heading, i32 itemType, i32 state);
 
     Item items[MAX_ITEMS + 1];
     i32 nextIndex;

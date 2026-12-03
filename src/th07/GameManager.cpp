@@ -324,7 +324,7 @@ u32 GameManager::OnDraw(GameManager *arg)
 // FUNCTION: TH07 0x0042e1f8
 void GameManager::DrawLoadingSprite()
 {
-    Float3 spritePos;
+    D3DXVECTOR3 spritePos;
     AnmVm spriteVm;
     ZunRect rect;
 
@@ -336,7 +336,7 @@ void GameManager::DrawLoadingSprite()
     spritePos.x = 528.0f;
     spritePos.y = 448.0f;
     spritePos.z = 0.0f;
-    memcpy(&spriteVm.pos, spritePos, sizeof(Float3));
+    memcpy(&spriteVm.pos, spritePos, sizeof(D3DXVECTOR3));
     g_Supervisor.d3dDevice->BeginScene();
 
     // ZUN bloat: This is doing the exact same thing twice

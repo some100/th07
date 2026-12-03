@@ -35,7 +35,7 @@ void ExInsSpawnBulletsWithDirChange(Enemy *enemy, EclRawInstr *instr);
 void ExInsSpawnBulletsWithDirChange2(Enemy *enemy, EclRawInstr *instr);
 } // namespace EnemyEclInstr
 
-ZunBool IsPointInRotatedRect(Float3 *point, Float3 *center,
-                             Float3 *size, Float3 *pivot,
+ZunBool IsPointInRotatedRect(D3DXVECTOR3 *point, D3DXVECTOR3 *center,
+                             D3DXVECTOR3 *size, D3DXVECTOR3 *pivot,
                              f32 sine, f32 cosine);
 void ModifyEffect1eAcceleration();

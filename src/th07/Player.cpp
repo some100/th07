@@ -484,7 +484,7 @@ i32 ShtData::DrawBulletWithTrail(Player *player, PlayerBullet *bullet)
 
 // FUNCTION: TH07 0x0043cde0
 i32 ShtData::OnMissileHit(Player *player, PlayerBullet *bullet,
-                          Float3 *pos)
+                          D3DXVECTOR3 *pos)
 {
     f32 angle;
 
@@ -557,9 +557,9 @@ i32 ShtData::OnMissileHit(Player *player, PlayerBullet *bullet,
 
 // FUNCTION: TH07 0x0043d0e0
 i32 ShtData::SpawnHitParticles(Player *player, PlayerBullet *bullet,
-                               Float3 *pos)
+                               D3DXVECTOR3 *pos)
 {
-    Float3 particlePos;
+    D3DXVECTOR3 particlePos;
 
     player->bombParticleTime++;
     if (player->bombParticleTime % 8 == 0)
@@ -814,14 +814,14 @@ void Player::StartFireBulletTimer()
 
 #pragma var_order(bullet, i, enemyBottomRight, bulletBottomRight, enemyTopLeft, damage, bulletTopLeft)
 // FUNCTION: TH07 0x0043d9e0
-i32 Player::CalcDamageToEnemy(Float3 *center, Float3 *size,
+i32 Player::CalcDamageToEnemy(D3DXVECTOR3 *center, D3DXVECTOR3 *size,
                               i32 *enemyHitByBomb)
 {
-    Float3 bulletTopLeft;
+    D3DXVECTOR3 bulletTopLeft;
     i32 damage;
-    Float3 enemyTopLeft;
-    Float3 bulletBottomRight;
-    Float3 enemyBottomRight;
+    D3DXVECTOR3 enemyTopLeft;
+    D3DXVECTOR3 bulletBottomRight;
+    D3DXVECTOR3 enemyBottomRight;
     i32 i;
     PlayerBullet *bullet;
 
@@ -938,14 +938,14 @@ i32 Player::CalcDamageToEnemy(Float3 *center, Float3 *size,
 
 #pragma var_order(bombTopLeft, relY, relX, i, bulletBottomRight, bulletTopLeft, region, bombBottomRight)
 // FUNCTION: TH07 0x0043e0a0
-i32 Player::CalcBombCollision(Float3 *center, Float3 *size)
+i32 Player::CalcBombCollision(D3DXVECTOR3 *center, D3DXVECTOR3 *size)
 {
     BombCancelRegion *region;
     i32 i;
-    Float3 bulletBottomRight;
-    Float3 bulletTopLeft;
-    Float3 bombBottomRight;
-    Float3 bombTopLeft;
+    D3DXVECTOR3 bulletBottomRight;
+    D3DXVECTOR3 bulletTopLeft;
+    D3DXVECTOR3 bombBottomRight;
+    D3DXVECTOR3 bombTopLeft;
     f32 relY;
     f32 relX;
 
@@ -992,10 +992,10 @@ i32 Player::CalcBombCollision(Float3 *center, Float3 *size)
 
 #pragma var_order(killboxBottomRight, killboxTopLeft)
 // FUNCTION: TH07 0x0043e260
-i32 Player::CalcKillboxCollision(Float3 *center, Float3 *size)
+i32 Player::CalcKillboxCollision(D3DXVECTOR3 *center, D3DXVECTOR3 *size)
 {
-    Float3 killboxBottomRight;
-    Float3 killboxTopLeft;
+    D3DXVECTOR3 killboxBottomRight;
+    D3DXVECTOR3 killboxTopLeft;
 
     this->itemType = ITEM_POINT_BULLET;
     if (CalcBombCollision(center, size))
@@ -1033,10 +1033,10 @@ i32 Player::CalcKillboxCollision(Float3 *center, Float3 *size)
 
 #pragma var_order(bulletBottomRight, bulletTopLeft)
 // FUNCTION: TH07 0x0043e3b0
-i32 Player::CheckGraze(Float3 *center, Float3 *size)
+i32 Player::CheckGraze(D3DXVECTOR3 *center, D3DXVECTOR3 *size)
 {
-    Float3 bulletBottomRight;
-    Float3 bulletTopLeft;
+    D3DXVECTOR3 bulletBottomRight;
+    D3DXVECTOR3 bulletTopLeft;
 
     this->itemType = ITEM_POINT_BULLET;
 
@@ -1068,10 +1068,10 @@ i32 Player::CheckGraze(Float3 *center, Float3 *size)
 
 #pragma var_order(itemBottomRight, itemTopLeft)
 // FUNCTION: TH07 0x0043e4e0
-i32 Player::CalcItemBoxCollision(Float3 *center, Float3 *size)
+i32 Player::CalcItemBoxCollision(D3DXVECTOR3 *center, D3DXVECTOR3 *size)
 {
-    Float3 itemBottomRight;
-    Float3 itemTopLeft;
+    D3DXVECTOR3 itemBottomRight;
+    D3DXVECTOR3 itemTopLeft;
 
     if (this->playerState != PLAYER_STATE_ALIVE &&
         this->playerState != PLAYER_STATE_INVULNERABLE &&
@@ -1080,8 +1080,8 @@ i32 Player::CalcItemBoxCollision(Float3 *center, Float3 *size)
         return PLAYER_COLLISION_NONE;
     }
 
-    memcpy(&itemTopLeft, &(*center - *size / 2.0f), sizeof(Float3));
-    memcpy(&itemBottomRight, &(*center + *size / 2.0f), sizeof(Float3));
+    memcpy(&itemTopLeft, &(*center - *size / 2.0f), sizeof(D3DXVECTOR3));
+    memcpy(&itemBottomRight, &(*center + *size / 2.0f), sizeof(D3DXVECTOR3));
 
     if (this->grabItemTopLeft.x > itemBottomRight.x ||
         this->grabItemBottomRight.x < itemTopLeft.x ||
@@ -1096,13 +1096,13 @@ i32 Player::CalcItemBoxCollision(Float3 *center, Float3 *size)
 
 #pragma var_order(playerRelativeTopLeft, laserBottomRight, laserTopLeft, playerRelativeBottomRight)
 // FUNCTION: TH07 0x0043e6b0
-i32 Player::CalcLaserHitbox(Float3 *center, Float3 *size,
-                            Float3 *origin, f32 rotation, ZunBool canGraze)
+i32 Player::CalcLaserHitbox(D3DXVECTOR3 *center, D3DXVECTOR3 *size,
+                            D3DXVECTOR3 *origin, f32 rotation, ZunBool canGraze)
 {
-    Float3 playerRelativeTopLeft;
-    Float3 playerRelativeBottomRight;
-    Float3 laserTopLeft;
-    Float3 laserBottomRight;
+    D3DXVECTOR3 playerRelativeTopLeft;
+    D3DXVECTOR3 playerRelativeBottomRight;
+    D3DXVECTOR3 laserTopLeft;
+    D3DXVECTOR3 laserBottomRight;
 
     laserTopLeft = this->pos - *origin;
     Rotate(&laserBottomRight, &laserTopLeft, rotation);
@@ -1166,9 +1166,9 @@ LASER_COLLISION:
 }
 
 // FUNCTION: TH07 0x0043eb90
-void Player::ScoreGraze(Float3 *pos)
+void Player::ScoreGraze(D3DXVECTOR3 *pos)
 {
-    Float3 grazePos;
+    D3DXVECTOR3 grazePos;
 
     if (!g_Player.bombInfo.isInUse)
     {
@@ -2025,7 +2025,7 @@ void Player::BreakBorderNaturally()
 
 #pragma var_order(i, region)
 // FUNCTION: TH07 0x00441800
-BombCancelRegion *Player::SpawnCancelRegionRect(Float3 *centerPosition,
+BombCancelRegion *Player::SpawnCancelRegionRect(D3DXVECTOR3 *centerPosition,
                                                 f32 sizeX, f32 sizeY, i32 itemType)
 {
     BombCancelRegion *region;
@@ -2050,7 +2050,7 @@ BombCancelRegion *Player::SpawnCancelRegionRect(Float3 *centerPosition,
 
 #pragma var_order(i, region)
 // FUNCTION: TH07 0x004418b0
-BombCancelRegion *Player::SpawnCancelRegionCircle(Float3 *pos, f32 radius, f32 radiusGrowth,
+BombCancelRegion *Player::SpawnCancelRegionCircle(D3DXVECTOR3 *pos, f32 radius, f32 radiusGrowth,
                                                   i32 lifetime, i32 itemType)
 {
     BombCancelRegion *region;
@@ -2186,8 +2186,8 @@ void Player::BreakBorder(u32 unused)
 // FUNCTION: TH07 0x00441e80
 void Player::UpdateUI()
 {
-    this->positionOfLastEnemyHit = Float3(-999.0f, -999.0f, 0.0f);
-    this->sakuyaTargetPosition = Float3(-999.0f, -999.0f, 0.0f);
+    this->positionOfLastEnemyHit = D3DXVECTOR3(-999.0f, -999.0f, 0.0f);
+    this->sakuyaTargetPosition = D3DXVECTOR3(-999.0f, -999.0f, 0.0f);
     this->targetingEnemy = FALSE;
     if (this->pos.y >= 400.0f)
     {
@@ -2343,7 +2343,7 @@ u32 Player::OnDrawLowPrio(Player *arg)
 
 #pragma var_order(y, x)
 // FUNCTION: TH07 0x00442370
-f32 Player::AngleToPlayer(Float3 *pos)
+f32 Player::AngleToPlayer(D3DXVECTOR3 *pos)
 {
     f32 y;
     f32 x;

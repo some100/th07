@@ -49,7 +49,7 @@ ChainElem g_EnemyManagerDrawChain2;
 
 #pragma var_order(i, enemy)
 // FUNCTION: TH07 0x0041f2e0
-Enemy *EnemyManager::SpawnEnemy(i32 eclSubId, Float3 *pos, i32 life,
+Enemy *EnemyManager::SpawnEnemy(i32 eclSubId, D3DXVECTOR3 *pos, i32 life,
                                 i32 itemDrop, i32 score, u8 mirror)
 {
     Enemy *enemy;
@@ -92,7 +92,7 @@ Enemy *EnemyManager::SpawnEnemy(i32 eclSubId, Float3 *pos, i32 life,
 
 #pragma var_order(i, enemy)
 // FUNCTION: TH07 0x0041f430
-Enemy *EnemyManager::SpawnEnemyEx(i32 eclSubId, Float3 *pos, i32 life,
+Enemy *EnemyManager::SpawnEnemyEx(i32 eclSubId, D3DXVECTOR3 *pos, i32 life,
                                   i32 itemDrop, i32 score, EclContextArgs *args)
 {
     Enemy *enemy;
@@ -181,11 +181,11 @@ void Enemy::ResetEffectArray()
 // FUNCTION: TH07 0x0041f6f0
 void EnemyManager::RunEclTimeline(EclTimeline *timeline)
 {
-    Float3 pos4;
-    Float3 pos3;
+    D3DXVECTOR3 pos4;
+    D3DXVECTOR3 pos3;
     EclTimelineInstrArgs *args4;
-    Float3 pos2;
-    Float3 pos1;
+    D3DXVECTOR3 pos2;
+    D3DXVECTOR3 pos1;
     EclTimelineInstrArgs *args3;
     EclTimelineInstrArgs *args2;
     EclTimelineInstrArgs *args1;
@@ -573,10 +573,10 @@ void Enemy::ClampPos()
 }
 
 // FUNCTION: TH07 0x00420490
-void Enemy::CheckBulletPlayerCollision(Float3 *bulletCenter,
-                                       Float3 *bulletSize)
+void Enemy::CheckBulletPlayerCollision(D3DXVECTOR3 *bulletCenter,
+                                       D3DXVECTOR3 *bulletSize)
 {
-    Float3 grazeSize;
+    D3DXVECTOR3 grazeSize;
 
     grazeSize = *bulletSize / 0.7f;
     if (this->isProjectile &&
@@ -601,24 +601,24 @@ void Enemy::CheckBulletPlayerCollision(Float3 *bulletCenter,
 // FUNCTION: TH07 0x00420620
 u32 EnemyManager::OnUpdate(EnemyManager *arg)
 {
-    Float3 bossMarkerPos;
+    D3DXVECTOR3 bossMarkerPos;
     i32 l;
     i32 removedScore;
     i32 k;
     i32 timerLimit;
-    Float3 diffToPlayer;
+    D3DXVECTOR3 diffToPlayer;
     i32 cherryGain;
     Enemy *enemy;
     i32 playedDamageSound;
     i32 j;
     i32 grazeDamage;
-    Float3 currentHitbox;
+    D3DXVECTOR3 currentHitbox;
     f32 angle;
     i32 i;
     i32 damage;
     i32 collisionOut;
     i32 stageFactor;
-    Float3 enemyDiff;
+    D3DXVECTOR3 enemyDiff;
 
     collisionOut = 0;
     stageFactor = g_GameManager.currentStage >= STAGE5 ? 10 : g_GameManager.currentStage * 2;
@@ -1384,7 +1384,7 @@ ZunResult EnemyManager::AddedCallback(EnemyManager *arg)
     arg->randomItemTableIdx = g_Rng.GetRandomU16InRange(8);
     arg->spellcardInfo.isActive = 0;
 
-    Float3 vec = Float3(-999.0f, -999.0f, -999.0f);
+    D3DXVECTOR3 vec = D3DXVECTOR3(-999.0f, -999.0f, -999.0f);
     g_AsciiManager.GetBossMarker(0)->pos = vec;
     g_AsciiManager.GetBossMarker(1)->pos = vec;
     g_AsciiManager.GetBossMarker(2)->pos = vec;
@@ -1397,7 +1397,7 @@ ZunResult EnemyManager::DeletedCallback(EnemyManager *arg)
 {
     g_AnmManager->ReleaseAnm(ANM_FILE_ENEMY2);
     g_AnmManager->ReleaseAnm(ANM_FILE_ENEMY);
-    Float3 vec = Float3(-999.0f, -999.0f, -999.0f);
+    D3DXVECTOR3 vec = D3DXVECTOR3(-999.0f, -999.0f, -999.0f);
     g_AsciiManager.GetBossMarker(0)->pos = vec;
     g_AsciiManager.GetBossMarker(1)->pos = vec;
     g_AsciiManager.GetBossMarker(2)->pos = vec;

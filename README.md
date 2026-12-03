@@ -66,7 +66,7 @@ See the [CONTRIBUTING.md](./CONTRIBUTING.md).
 - The [decompilation for th08](https://github.com/GensokyoClub/th08) for:
     - ZunMemory class
     - Entirety of LZSS
-    - Float3 and Float2
+    - Float2
     - A ton of other stuff that would have been basically impossible to determine in th07 thanks to inlining
 
 - EstexNT for porting the [var_order pragma](https://gist.github.com/EstexNT/e98a1384b906a3eedaaa3eeb7e58cd9d) to MSVC 7, which is used extensively throughout this project.

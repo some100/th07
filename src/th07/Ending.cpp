@@ -493,7 +493,7 @@ ZunResult Ending::AddedCallback(Ending *arg)
     {
         g_AnmManager->ExecuteAnmIdx(&arg->sprites[i], i + ANM_SCRIPT_TEXT_ENDING);
         arg->sprites[i].pos =
-            Float3(64.0f, (f32)i * 16.0f + 392.0f, 0.0f);
+            D3DXVECTOR3(64.0f, (f32)i * 16.0f + 392.0f, 0.0f);
     }
     if (g_GameManager.globals->numRetries != 0)
     {

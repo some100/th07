@@ -117,7 +117,7 @@ i32 EffectManager::InitDeceleratingBurstFast(Effect *effect)
 // FUNCTION: TH07 0x0041a4f0
 i32 EffectManager::UpdatePhysics(Effect *effect)
 {
-    effect->pos += *(Float3 *)&effect->velocity;
+    effect->pos += effect->velocity;
     effect->velocity += effect->accel;
     return 1;
 }
@@ -182,7 +182,7 @@ i32 EffectManager::UpdateOrbitEffect(Effect *effect)
     D3DXVec3TransformCoord(&orbitOffset, &orbitOffset, &rot);
     orbitOffset.z *= 6.0f;
 
-    effect->pos = *(Float3 *)&orbitOffset + effect->emitterPos;
+    effect->pos = orbitOffset + effect->emitterPos;
 
     if ((char)effect->isFadingOut)
     {
@@ -218,7 +218,7 @@ i32 EffectManager::InitRandomDir(Effect *effect)
 i32 EffectManager::UpdateGather60Frames(Effect *effect)
 {
     f32 distance = 256.0f - effect->timer.AsFloat() * 256.0f / 60.0f;
-    effect->pos = *(Float3 *)&effect->direction * distance + effect->emitterPos;
+    effect->pos = effect->direction * distance + effect->emitterPos;
     effect->pos.z = 0.0f;
     return 1;
 }
@@ -239,7 +239,7 @@ i32 EffectManager::UpdateAttachToPlayer(Effect *effect)
 i32 EffectManager::UpdateGather240Frames(Effect *effect)
 {
     f32 distance = 256.0f - effect->timer.AsFloat() * 256.0f / 240.0f;
-    effect->pos = *(Float3 *)&effect->direction * distance + effect->emitterPos;
+    effect->pos = effect->direction * distance + effect->emitterPos;
     return 1;
 }
 
@@ -247,7 +247,7 @@ i32 EffectManager::UpdateGather240Frames(Effect *effect)
 i32 EffectManager::UpdateBurst30Frames(Effect *effect)
 {
     f32 distance = effect->timer.AsFloat() * 256.0f / 30.0f;
-    effect->pos = *(Float3 *)&effect->direction * distance + effect->emitterPos;
+    effect->pos = effect->direction * distance + effect->emitterPos;
     return 1;
 }
 
@@ -293,9 +293,9 @@ i32 EffectManager::UpdateWeatherPhysics(Effect *effect)
 
     effect->velocity += effect->accel;
     effect->basePos += effect->velocity;
-    effect->pos = *(Float3 *)&effect->basePos;
+    effect->pos = effect->basePos;
 
-    effectDir = *(D3DXVECTOR3 *)&effect->pos - g_Stage.cam.pos;
+    effectDir = effect->pos - g_Stage.cam.pos;
     D3DXVec3Normalize(&effectDir, &effectDir);
     f32 dot = D3DXVec3Dot(&g_Stage.cam.lookAtDir, &effectDir);
     if (dot < 0.94f)
@@ -494,7 +494,7 @@ i32 EffectManager::UpdateBurstEaseOut30Frames(Effect *effect)
 
     t = effect->timer.AsFloat() / 90.0f;
     t = 1.0f - (1.0f - t) * (1.0f - t);
-    effect->pos = *(Float3 *)&effect->direction * t * 128.0f + effect->emitterPos;
+    effect->pos = effect->direction * t * 128.0f + effect->emitterPos;
     effect->pos.z = 0.0f;
     return 1;
 }
@@ -504,7 +504,7 @@ i32 EffectManager::UpdateAttachToCamera(Effect *effect)
 {
     effect->drawType = 1;
     effect->basePos = g_Stage.cam.lookAt + g_Stage.cam.pos;
-    effect->pos = *(Float3 *)&effect->basePos;
+    effect->pos = effect->basePos;
     effect->pos.z = 0.0f;
     effect->drawType = 3;
     return 1;
@@ -518,7 +518,7 @@ i32 EffectManager::UpdateNoOp(Effect *effect)
 
 #pragma var_order(effect, i)
 // FUNCTION: TH07 0x0041c1c0
-Effect *EffectManager::SpawnEffect(i32 effectId, Float3 *pos,
+Effect *EffectManager::SpawnEffect(i32 effectId, D3DXVECTOR3 *pos,
                                    i32 numParticles, D3DCOLOR color)
 {
     i32 i;
@@ -556,7 +556,7 @@ Effect *EffectManager::SpawnEffect(i32 effectId, Float3 *pos,
         effect->timer = 0;
         effect->isFadingOut = 0;
         effect->fadeOutTime = 0;
-        effect->custom = Float3(0.0f, 0.0f, 0.0f);
+        effect->custom = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         if (g_EffectMapping[effectId].initCallback &&
             g_EffectMapping[effectId].initCallback(effect))
         {
@@ -582,8 +582,8 @@ Effect *EffectManager::SpawnEffect(i32 effectId, Float3 *pos,
 
 #pragma var_order(effect, i)
 // FUNCTION: TH07 0x0041c400
-Effect *EffectManager::SpawnEffectEx(i32 effectId, Float3 *pos,
-                                     Float3 *custom,
+Effect *EffectManager::SpawnEffectEx(i32 effectId, D3DXVECTOR3 *pos,
+                                     D3DXVECTOR3 *custom,
                                      i32 numParticles, D3DCOLOR color)
 {
     i32 i;
@@ -646,7 +646,7 @@ Effect *EffectManager::SpawnEffectEx(i32 effectId, Float3 *pos,
 }
 
 // FUNCTION: TH07 0x0041c610
-Effect *EffectManager::SpawnSpecialEffect(i32 effectId, Float3 *pos, i32 effectIdx,
+Effect *EffectManager::SpawnSpecialEffect(i32 effectId, D3DXVECTOR3 *pos, i32 effectIdx,
                                           i32 unused, D3DCOLOR color)
 {
     Effect *effect;
@@ -663,7 +663,7 @@ Effect *EffectManager::SpawnSpecialEffect(i32 effectId, Float3 *pos, i32 effectI
     effect->timer = 0;
     effect->isFadingOut = 0;
     effect->fadeOutTime = 0;
-    effect->custom = Float3(0.0f, 0.0f, 0.0f);
+    effect->custom = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
     if (g_EffectMapping[effectId].initCallback)
     {
         if (g_EffectMapping[effectId].initCallback(effect))

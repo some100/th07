@@ -846,26 +846,26 @@ ZunResult AnmManager::DrawInner(AnmVm *vm, u32 drawFlags)
         g_QuadVertices[3].pos.y =
         g_QuadVertices[2].pos.y;*/
         __asm {
-        fld g_QuadVertices[0 * TYPE g_QuadVertices].pos.x
+        fld g_QuadVertices[0 * TYPE g_QuadVertices]
         frndint
         fsub g_ZeroPointFive
-        fld g_QuadVertices[1 * TYPE g_QuadVertices].pos.x
+        fld g_QuadVertices[1 * TYPE g_QuadVertices]
         frndint
         fsub g_ZeroPointFive
-        fld g_QuadVertices[0 * TYPE g_QuadVertices].pos.y
+        fld g_QuadVertices[0 * TYPE g_QuadVertices + SIZE FLOAT]
         frndint
         fsub g_ZeroPointFive
-        fld g_QuadVertices[2 * TYPE g_QuadVertices].pos.y
+        fld g_QuadVertices[2 * TYPE g_QuadVertices + SIZE FLOAT]
         frndint
         fsub g_ZeroPointFive
-        fst g_QuadVertices[2 * TYPE g_QuadVertices].pos.y
-        fstp g_QuadVertices[3 * TYPE g_QuadVertices].pos.y
-        fst g_QuadVertices[0 * TYPE g_QuadVertices].pos.y
-        fstp g_QuadVertices[1 * TYPE g_QuadVertices].pos.y
-        fst g_QuadVertices[1 * TYPE g_QuadVertices].pos.x
-        fstp g_QuadVertices[3 * TYPE g_QuadVertices].pos.x
-        fst g_QuadVertices[0 * TYPE g_QuadVertices].pos.x
-        fstp g_QuadVertices[2 * TYPE g_QuadVertices].pos.x
+        fst g_QuadVertices[2 * TYPE g_QuadVertices + SIZE FLOAT]
+        fstp g_QuadVertices[3 * TYPE g_QuadVertices + SIZE FLOAT]
+        fst g_QuadVertices[0 * TYPE g_QuadVertices + SIZE FLOAT]
+        fstp g_QuadVertices[1 * TYPE g_QuadVertices + SIZE FLOAT]
+        fst g_QuadVertices[1 * TYPE g_QuadVertices]
+        fstp g_QuadVertices[3 * TYPE g_QuadVertices]
+        fst g_QuadVertices[0 * TYPE g_QuadVertices]
+        fstp g_QuadVertices[2 * TYPE g_QuadVertices]
         }
     }
 
@@ -1752,12 +1752,12 @@ WHY_NOT_JUST_CONTINUE:
             if (!vm->useOffset)
             {
                 vm->pos =
-                    Float3(GET_FLOAT_VALUE(0), GET_FLOAT_VALUE(1), GET_FLOAT_VALUE(2));
+                    D3DXVECTOR3(GET_FLOAT_VALUE(0), GET_FLOAT_VALUE(1), GET_FLOAT_VALUE(2));
             }
             else
             {
                 vm->offset =
-                    Float3(GET_FLOAT_VALUE(0), GET_FLOAT_VALUE(1), GET_FLOAT_VALUE(2));
+                    D3DXVECTOR3(GET_FLOAT_VALUE(0), GET_FLOAT_VALUE(1), GET_FLOAT_VALUE(2));
             }
             break;
         case ANM_POS_TIME_ACCEL:
@@ -1778,7 +1778,7 @@ WHY_NOT_JUST_CONTINUE:
                 vm->posInterpInitial = vm->offset;
             }
             vm->posInterpFinal =
-                Float3(GET_FLOAT_VALUE(0), GET_FLOAT_VALUE(1), GET_FLOAT_VALUE(2));
+                D3DXVECTOR3(GET_FLOAT_VALUE(0), GET_FLOAT_VALUE(1), GET_FLOAT_VALUE(2));
             vm->interpEndTimes[0] = GET_INT_VALUE(3);
             vm->interpStartTimes[0] = 0;
             break;

@@ -194,8 +194,7 @@ void BombData::BombReimuACalc(Player *player)
         {
             projectile->speed -=
                 0.4f * g_Supervisor.effectiveFramerateMultiplier;
-            projectile->velocity.FromAngleMagnitude(projectile->angle,
-                                                    projectile->speed);
+            FromAngleMagnitude(&projectile->velocity, projectile->angle, projectile->speed);
             if (projectile->speed < -10.0f)
             {
                 g_EffectManager.SpawnEffect(6, &projectile->pos, 8,
@@ -313,7 +312,7 @@ void BombData::BombReimuADraw(Player *player)
 void BombData::BombReimuACalcFocus(Player *player)
 {
     i32 j;
-    Float3 targetPos;
+    D3DXVECTOR3 targetPos;
     f32 tmpFloat1;
     AnmVm *vm;
     PlayerBombProjectile *projectile;
@@ -366,7 +365,7 @@ void BombData::BombReimuACalcFocus(Player *player)
                 projectile->pos = player->pos;
 
                 tmpFloat2 = g_Rng.GetRandomFloat() * ZUN_2PI - ZUN_PI;
-                projectile->velocity.FromAngleMagnitude(tmpFloat2, projectile->custom);
+                FromAngleMagnitude(&projectile->velocity, tmpFloat2, projectile->custom);
 
                 player->bombDamageRegions[i].damage = 0;
                 vm = projectile->vms;
@@ -740,7 +739,7 @@ void BombData::BombMarisaACalc(Player *player)
                 player->pos;
 
             angle = (f32)i * ZUN_2PI / 8.0f;
-            player->bombInfo.projectiles[i].velocity.FromAngleMagnitude(angle, 2.0f);
+            FromAngleMagnitude(&player->bombInfo.projectiles[i].velocity, angle, 2.0f);
             player->bombInfo.projectiles[i].velocity.z = 0.0f;
         }
         g_SoundPlayer.PlaySoundByIdx(SOUND_BOMB_REIMARI, 0);
@@ -870,11 +869,11 @@ void BombData::BombMarisaACalcFocus(Player *player)
             player->bombInfo.projectiles[i].state = 1;
             angle = g_Rng.GetRandomFloatInRange(ZUN_PI / 8.0f) -
                     (ZUN_PI / 16.0f) - (ZUN_PI / 2.0f);
-            player->bombInfo.projectiles[i].velocity.FromAngleMagnitude(angle, -5.0f);
+            FromAngleMagnitude(&player->bombInfo.projectiles[i].velocity, angle, -5.0f);
             player->bombInfo.projectiles[i].velocity.z = 0.0f;
             angle = g_Rng.GetRandomFloatInRange(ZUN_PI / 8.0f) -
                     (ZUN_PI / 16.0f) - (ZUN_PI / 2.0f);
-            player->bombInfo.projectiles[i].accel.FromAngleMagnitude(angle, 0.24f);
+            FromAngleMagnitude(&player->bombInfo.projectiles[i].accel, angle, 0.24f);
             player->bombInfo.projectiles[i].accel.z = 0.0f;
             g_SoundPlayer.PlaySoundByIdx(SOUND_BOMB_MARISA_A_FOCUS, 0);
             ScreenEffect::RegisterChain(SCREEN_EFFECT_SHAKE, 120, 4, 1, 0);

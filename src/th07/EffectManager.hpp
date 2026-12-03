@@ -8,12 +8,12 @@ typedef i32 (*EffectCallback)(struct Effect *);
 struct Effect
 {
     AnmVm vm;
-    Float3 pos;
-    Float3 custom;
+    D3DXVECTOR3 pos;
+    D3DXVECTOR3 custom;
     D3DXVECTOR3 velocity;
     D3DXVECTOR3 accel;
     D3DXVECTOR3 basePos;
-    Float3 emitterPos;
+    D3DXVECTOR3 emitterPos;
     D3DXVECTOR3 direction;
     D3DXQUATERNION rotationQuat;
     f32 radius;
@@ -80,12 +80,12 @@ struct EffectManager
     static void ModifyEffect1eAcceleration();
     static i32 UpdateNoOp(Effect *effect);
 
-    Effect *SpawnEffect(i32 effectId, Float3 *pos, i32 numParticles,
+    Effect *SpawnEffect(i32 effectId, D3DXVECTOR3 *pos, i32 numParticles,
                         D3DCOLOR color);
-    Effect *SpawnSpecialEffect(i32 effectId, Float3 *pos, i32 effectIdx, i32 unused,
+    Effect *SpawnSpecialEffect(i32 effectId, D3DXVECTOR3 *pos, i32 effectIdx, i32 unused,
                                D3DCOLOR color);
-    Effect *SpawnEffectEx(i32 effectId, Float3 *pos,
-                          Float3 *velocity, i32 numParticles,
+    Effect *SpawnEffectEx(i32 effectId, D3DXVECTOR3 *pos,
+                          D3DXVECTOR3 *velocity, i32 numParticles,
                           D3DCOLOR color);
     i32 DrawLayer1Effects();
 

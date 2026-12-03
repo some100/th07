@@ -125,7 +125,7 @@ enum AnmEaseMode
 
 struct VertexDiffuseXyzrhw
 {
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 w;
     ZunColor diffuse;
 };
@@ -142,7 +142,7 @@ extern VertexTex1DiffuseXyz g_Quad3DFallback[4];
 
 struct VertexTex1Xyzrhw
 {
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 w;
     Float2 textureUV;
 };
@@ -151,7 +151,7 @@ extern VertexTex1Xyzrhw g_QuadTemplate[4];
 
 struct VertexTex1DiffuseXyzrhw
 {
-    Float3 pos;
+    D3DXVECTOR3 pos;
     f32 w;
     ZunColor diffuse;
     Float2 textureUV;
@@ -286,8 +286,8 @@ struct AnmVmBase
         this->rotation.z = z;
     }
 
-    Float3 rotation;
-    Float3 angleVel;
+    D3DXVECTOR3 rotation;
+    D3DXVECTOR3 angleVel;
     Float2 scale;
     Float2 scaleGrowth;
     Float2 uvScrollPos;
@@ -346,7 +346,7 @@ struct AnmVm : AnmVmBase
     f32 GetFloatVarValue(f32 arg);
     i32 GetVarValue(i32 arg);
 
-    Float3 pos;
+    D3DXVECTOR3 pos;
     i16 activeSpriteIdx;
     i16 baseSpriteIdx;
     i16 anmFileIdx;
@@ -354,15 +354,15 @@ struct AnmVm : AnmVmBase
     AnmRawInstr *beginningOfScript;
     AnmRawInstr *currentInstruction;
     AnmLoadedSprite *sprite;
-    Float3 posInterpInitial;
-    Float3 posInterpFinal;
-    Float3 rotateInterpInitial;
-    Float3 rotateInterpFinal;
+    D3DXVECTOR3 posInterpInitial;
+    D3DXVECTOR3 posInterpFinal;
+    D3DXVECTOR3 rotateInterpInitial;
+    D3DXVECTOR3 rotateInterpFinal;
     Float2 scaleInterpInitial;
     Float2 scaleInterpFinal;
     ZunColor colorInterpInitialColor;
     ZunColor colorInterpFinalColor;
-    Float3 offset;
+    D3DXVECTOR3 offset;
     i32 timeOfLastSpriteSet;
     u8 fontWidth;
     u8 fontHeight;
@@ -448,8 +448,8 @@ struct AnmManager
     void ExecuteAnmIdx(AnmVm *vm, i32 anmFileIdx)
     {
         vm->anmFileIdx = anmFileIdx;
-        vm->pos = Float3(0.0f, 0.0f, 0.0f);
-        vm->offset = Float3(0.0f, 0.0f, 0.0f);
+        vm->pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+        vm->offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         vm->fontHeight = 15;
         vm->fontWidth = 15;
         SetAndExecuteScript(vm, this->scripts[anmFileIdx]);

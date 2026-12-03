@@ -961,7 +961,7 @@ f32 AddNormalizeAngle(f32 a, f32 b)
 }
 
 // FUNCTION: TH07 0x004319b0
-void Rotate(Float3 *out, Float3 *point, f32 angle)
+void Rotate(D3DXVECTOR3 *out, D3DXVECTOR3 *point, f32 angle)
 {
     f32 sinAngle;
     f32 cosAngle;

@@ -212,7 +212,7 @@ void AsciiManager::CutChain()
 }
 
 // FUNCTION: TH07 0x00401f40
-void AsciiManager::AddString(Float3 *pos, const char *text)
+void AsciiManager::AddString(D3DXVECTOR3 *pos, const char *text)
 {
     if (this->numStrings >= ARRAY_SIZE_SIGNED(this->strings))
     {
@@ -243,7 +243,7 @@ void AsciiManager::AddString(Float3 *pos, const char *text)
 }
 
 // FUNCTION: TH07 0x00402060
-void AsciiManager::AddFormatText(AsciiManager *manager, Float3 *pos,
+void AsciiManager::AddFormatText(AsciiManager *manager, D3DXVECTOR3 *pos,
                                  const char *fmt, ...)
 {
     char str[508];
@@ -273,7 +273,7 @@ void AsciiManager::DrawStrings()
     this->smallScorePopupVm.anchor = 3;
     for (i = 0; i < this->numStrings; i++, string++)
     {
-        this->smallScorePopupVm.pos = *(Float3 *)&string->pos;
+        this->smallScorePopupVm.pos = string->pos;
         text = string->text;
         this->smallScorePopupVm.scale.x = string->scale.x;
         this->smallScorePopupVm.scale.y = string->scale.y;
@@ -363,7 +363,7 @@ void AsciiManager::DrawStrings()
 }
 
 // FUNCTION: TH07 0x004024f0
-void AsciiManager::CreatePopup1(Float3 *pos, i32 value,
+void AsciiManager::CreatePopup1(D3DXVECTOR3 *pos, i32 value,
                                 D3DCOLOR color)
 {
     i32 characterCount;
@@ -402,7 +402,7 @@ void AsciiManager::CreatePopup1(Float3 *pos, i32 value,
 }
 
 // FUNCTION: TH07 0x00402630
-void AsciiManager::CreatePopup2(Float3 *pos, i32 value,
+void AsciiManager::CreatePopup2(D3DXVECTOR3 *pos, i32 value,
                                 D3DCOLOR color)
 {
     i32 characterCount;
@@ -535,8 +535,8 @@ i32 PauseMenu::OnUpdate()
         this->menuSprites[1].color.color = 0xffffffff;
         this->menuSprites[3].color.color = 0x80303030;
         this->menuSprites[2].color.color = 0x80303030;
-        this->menuSprites[1].offset = Float3(-4.0f, -4.0f, 0.0f);
-        this->menuSprites[3].offset = Float3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[1].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[3].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         this->menuSprites[2].offset = this->menuSprites[3].offset;
         if (this->numFrames >= 4)
         {
@@ -575,9 +575,9 @@ i32 PauseMenu::OnUpdate()
         this->menuSprites[3].color.color = 0x80303030;
         this->menuSprites[1].color.color = 0x80303030;
         this->menuSprites[2].color.color = 0xffffffff;
-        this->menuSprites[3].offset = Float3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[3].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         this->menuSprites[1].offset = this->menuSprites[3].offset;
-        this->menuSprites[2].offset = Float3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[2].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
         if (this->numFrames >= 4)
         {
             if (WAS_PRESSED_RAW(TH_BUTTON_UP))
@@ -621,9 +621,9 @@ i32 PauseMenu::OnUpdate()
         this->menuSprites[2].color.color = 0x80303030;
         this->menuSprites[1].color.color = 0x80303030;
         this->menuSprites[3].color.color = 0xffffffff;
-        this->menuSprites[2].offset = Float3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[2].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         this->menuSprites[1].offset = this->menuSprites[2].offset;
-        this->menuSprites[3].offset = Float3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[3].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
         if (this->numFrames >= 4)
         {
             if (WAS_PRESSED_RAW(TH_BUTTON_UP))
@@ -673,8 +673,8 @@ i32 PauseMenu::OnUpdate()
     case PAUSE_MENU_STATE_CONFIRM_RESTART_SELECTING_YES:
         this->menuSprites[5].color.color = 0xffff8080;
         this->menuSprites[6].color.color = 0x80808080;
-        this->menuSprites[5].offset = Float3(-4.0f, -4.0f, 0.0f);
-        this->menuSprites[6].offset = Float3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[5].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[6].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         if (this->numFrames >= 4)
         {
             if (WAS_PRESSED_RAW(TH_BUTTON_UP) || WAS_PRESSED_RAW(TH_BUTTON_DOWN))
@@ -712,8 +712,8 @@ i32 PauseMenu::OnUpdate()
     case PAUSE_MENU_STATE_CONFIRM_RESTART_SELECTING_NO:
         this->menuSprites[5].color.color = 0x80808080;
         this->menuSprites[6].color.color = 0xffff8080;
-        this->menuSprites[5].offset = Float3(0.0f, 0.0f, 0.0f);
-        this->menuSprites[6].offset = Float3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[5].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[6].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
         if (this->numFrames >= 4)
         {
             if (WAS_PRESSED_RAW(TH_BUTTON_UP) || WAS_PRESSED_RAW(TH_BUTTON_DOWN))
@@ -894,8 +894,8 @@ i32 RetryMenu::OnUpdate()
     case RETRY_MENU_STATE_SELECTING_CONTINUE:
         this->menuSprites[2].color.color = 0xffff8080;
         this->menuSprites[3].color.color = 0x80808080;
-        this->menuSprites[2].offset = Float3(-4.0f, -4.0f, 0.0f);
-        this->menuSprites[3].offset = Float3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[2].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[3].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         if (this->numFrames >= 4)
         {
             if (WAS_PRESSED_RAW(TH_BUTTON_UP) || WAS_PRESSED_RAW(TH_BUTTON_DOWN))
@@ -919,8 +919,8 @@ i32 RetryMenu::OnUpdate()
     case RETRY_MENU_STATE_SELECTING_RETURN:
         this->menuSprites[3].color.color = 0xffff8080;
         this->menuSprites[2].color.color = 0x80808080;
-        this->menuSprites[3].offset = Float3(-4.0f, -4.0f, 0.0f);
-        this->menuSprites[2].offset = Float3(0.0f, 0.0f, 0.0f);
+        this->menuSprites[3].offset = D3DXVECTOR3(-4.0f, -4.0f, 0.0f);
+        this->menuSprites[2].offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
         if (this->numFrames >= 30)
         {
             if (WAS_PRESSED_RAW(TH_BUTTON_UP) || WAS_PRESSED_RAW(TH_BUTTON_DOWN))

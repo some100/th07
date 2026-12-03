@@ -828,8 +828,8 @@ ZunResult Supervisor::RegisterChain()
 // FUNCTION: TH07 0x004390a5
 void Supervisor::DrawFpsCounter(i32 showFps)
 {
-    Float3 replayFpsCounterPos;
-    Float3 fpsCounterPos;
+    D3DXVECTOR3 replayFpsCounterPos;
+    D3DXVECTOR3 fpsCounterPos;
     LARGE_INTEGER curPerfCounter;
     f32 targetFps;
     DWORD curTime;

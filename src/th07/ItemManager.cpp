@@ -30,7 +30,7 @@ ItemManager g_ItemManager;
 
 #pragma var_order(i, item)
 // FUNCTION: TH07 0x004326f0
-Item *ItemManager::SpawnItem(Float3 *heading, i32 itemType, i32 state)
+Item *ItemManager::SpawnItem(D3DXVECTOR3 *heading, i32 itemType, i32 state)
 {
     Item *item;
     i32 i;
@@ -116,8 +116,8 @@ void ItemManager::OnUpdate()
     i32 i;
 
     item = this->items;
-    Float3 grabItemSize(g_Player.shooterData->itemCollectRadius,
-                    g_Player.shooterData->itemCollectRadius, 16.0f);
+    D3DXVECTOR3 grabItemSize(g_Player.shooterData->itemCollectRadius,
+                             g_Player.shooterData->itemCollectRadius, 16.0f);
     itemAcquired = FALSE;
     this->activeItemCount = 0;
     this->listTail = &this->listHead;
@@ -143,7 +143,7 @@ void ItemManager::OnUpdate()
             }
             else if (item->timer == 60)
             {
-                item->velocity = Float3(0.0f, 0.0f, 0.0f);
+                item->velocity = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
                 item->state = ITEM_STATE_DEFAULT;
             }
         }
@@ -154,7 +154,7 @@ void ItemManager::OnUpdate()
                 if (g_Player.playerState != PLAYER_STATE_SPAWNING)
                 {
                     playerAngle = g_Player.AngleToPlayer(&item->pos);
-                    item->velocity.FromAngleMagnitude(playerAngle, g_Player.shooterData->itemCollectSpeed);
+                    FromAngleMagnitude(&item->velocity, playerAngle, g_Player.shooterData->itemCollectSpeed);
                     item->state = ITEM_STATE_AUTOCOLLECT;
                     if (g_Player.borderState == BORDER_ACTIVE)
                     {
@@ -496,7 +496,7 @@ void ItemManager::RemoveAllItems()
         }
 
         item->state = ITEM_STATE_AUTOCOLLECT;
-        item->velocity = Float3(0.0f, -0.5f, 0.0f);
+        item->velocity = D3DXVECTOR3(0.0f, -0.5f, 0.0f);
     }
 }
 

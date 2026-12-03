@@ -1057,7 +1057,7 @@ i32 Stage::RenderObjects(i32 zLevel)
                         curQuadVm->scale.x = D3DXVec3Length(&diffPos) / var_98;
                         curQuadVm->scale.y = curQuadVm->scale.x;
 
-                        diffPos = *(D3DXVECTOR3 *)&curQuadVm->pos - this->cam.pos;
+                        diffPos = curQuadVm->pos - this->cam.pos;
 
                         var_98 = D3DXVec3Length(&diffPos);
                         origColor = curQuadVm->color;
@@ -1076,7 +1076,7 @@ i32 Stage::RenderObjects(i32 zLevel)
                             curQuadVm->color.bytes.a = (u8)(curQuadVm->color.bytes.a * (1.0f - var_98));
                         }
 
-                        curQuadVm->pos = *(Float3 *)&quadPos;
+                        curQuadVm->pos = quadPos;
 
                         if (curQuadVm->pos.z < 0.0f || curQuadVm->pos.z > 1.0f)
                         {
