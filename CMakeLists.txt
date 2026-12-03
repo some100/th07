@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TH_EXTERNAL_ASSETS "Do not bundle assets (on platforms that bundle them) and use the user/executable directories instead" OFF)
+option(TH_INTERP_FRAMERATE "Interpolate frames on higher framerate at the cost of some input latency" ON)
 
 set(SOURCES
     src/AnmManager.cpp
@@ -61,6 +62,10 @@ target_include_directories(${TH_EXEC_NAME} PRIVATE src src/pbg4)
 
 if(TH_EXTERNAL_ASSETS)
     target_compile_definitions(${TH_EXEC_NAME} PRIVATE TH_EXTERNAL_ASSETS)
+endif()
+
+if(TH_INTERP_FRAMERATE)
+    target_compile_definitions(${TH_EXEC_NAME} PRIVATE TH_INTERP_FRAMERATE)
 endif()
 
 if(EMSCRIPTEN)

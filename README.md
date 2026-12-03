@@ -30,6 +30,11 @@ Work is currently being done to transition the game over to being more platform-
 - A compiler that supports C++17
 - A little endian machine
 
+### CMake Options
+
+- `TH_EXTERNAL_ASSETS` (OFF): Build the game in standalone mode without any bundled assets. Basically what is already the case on Windows and Linux.
+- `TH_INTERP_FRAMERATE` (ON): Interpolate when running the game at a higher framerate than 60 FPS. May lead to higher input latency.
+
 #### Desktop
 
 Run cmake on this repo, then build with whatever generator you chose.

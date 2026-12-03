@@ -112,11 +112,13 @@ RenderResult GameWindow::Render()
         updated = true;
     }
 
+#ifdef TH_INTERP_FRAMERATE
     g_RenderAlpha = std::clamp((f32)(this->accumulator / targetDt), 0.0f, 1.0f);
     if (g_GameManager.isInPauseMenu || g_GameManager.isInRetryMenu)
     {
         g_RenderAlpha = 1.0f;
     }
+#endif
 
     g_Supervisor.gfxDevice->BeginFrame();
     g_AnmManager->ResetVertexBuffer();
